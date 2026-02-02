@@ -1,0 +1,44 @@
+project:
+  name: "heart-disease-prediction"
+  seed: 42
+
+paths:
+  raw_csv: "data/raw/heart.csv"
+  processed_dir: "data/processed"
+  artifacts_dir: "artifacts"
+  models_dir: "artifacts/models"
+  reports_dir: "artifacts/reports"
+
+split:
+  test_size: 0.2
+  val_size: 0.2
+  stratify: true
+
+target:
+  column: "target"
+  positive_label: 1
+
+training:
+  logreg:
+    C: 1.0
+    penalty: "l2"
+    max_iter: 2000
+  xgb:
+    n_estimators: 400
+    max_depth: 4
+    learning_rate: 0.03
+    subsample: 0.9
+    colsample_bytree: 0.9
+    reg_lambda: 1.0
+    min_child_weight: 1.0
+
+calibration:
+  method: "isotonic"
+
+mlflow:
+  tracking_uri: "./mlruns"
+  experiment_name: "heart-disease"
+  run_name_prefix: "baseline"
+
+inference:
+  decision_threshold: 0.5
